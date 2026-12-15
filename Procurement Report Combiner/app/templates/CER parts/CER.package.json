@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "name": "New CER",
+  "folders": [
+    "."
+  ],
+  "output": "CER.pdf",
+  "contents_style": null,
+  "allow_missing": true,
+  "details": {
+    "Name of Project": "",
+    "Financing or Loan No.": "",
+    "Contract Name": "",
+    "Type of Procurement": "",
+    "Activity Reference No.": "",
+    "TER Date": "",
+    "CER Date": "",
+    "Date of Financial Opening": "",
+    "Name of Beneficiary": "",
+    "Name of Purchaser": "",
+    "Country": "",
+    "Project Identification No.": "",
+    "Names of all lots": "",
+    "Committee Organization": "",
+    "Evaluator 1": "",
+    "Evaluator 2": "",
+    "Evaluator 3": "",
+    "Evaluator 4": "",
+    "Evaluator 5": ""
+  },
+  "parts": [
+    {
+      "type": "word",
+      "file": "CER 01 Cover and Recommendation",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "contents"
+    },
+    {
+      "type": "word",
+      "file": "CER 02 Part 1 General Information",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "word",
+      "file": "CER 03 Part 2 Form 6 Bid Submission",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "file",
+      "file": "CER 04 Part 2 Form 8A Bid Opening Record",
+      "section": "Form 8A: Record of Bid Envelope Opening",
+      "lot": null,
+      "print_title": true
+    },
+    {
+      "type": "word",
+      "file": "CER 05 Part 2 Bidding Document Receipt",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "file",
+      "file": "CER 06 Part 2 Form 9 Financial Opening Record",
+      "section": "Form 9: Record of Financial Envelope Opening",
+      "lot": null,
+      "print_title": true
+    },
+    {
+      "type": "word",
+      "file": "CER 07 Part 3 Preliminary Examination",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "word",
+      "file": "CER 08 Part 4 Cover",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "file",
+      "file": "CER 09 Part 4 Form 11A Qualification",
+      "section": "Form 11A: Detailed Evaluation-Eligibility and Qualification Criteria",
+      "lot": null,
+      "print_title": true
+    },
+    {
+      "type": "file",
+      "file": "CER 10 Part 4 Form 12 Technical Evaluation",
+      "section": "Form 12: Summary of Detailed Technical Evaluation",
+      "lot": null,
+      "print_title": true
+    },
+    {
+      "type": "word",
+      "file": "CER 11 Part 4 Forms 13 to 15",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "word",
+      "file": "CER 12 Part 5 Financial Evaluation",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "word",
+      "file": "CER 13 Part 6 Contract Award",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "word",
+      "file": "CER 14 Annexes",
+      "from": null,
+      "until": null
+    }
+  ],
+  "template": {
+    "schema_version": 1,
+    "name": "CER, Goods with rated criteria",
+    "sections": [
+      {
+        "title": "Part 1 – General Information",
+        "toc_level": 1
+      },
+      {
+        "title": "Project and Activity Information",
+        "toc_level": 2
+      },
+      {
+        "title": "General Information",
+        "toc_level": 2
+      },
+      {
+        "title": "Number of Documents Received and Evaluated",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 1: Complaints",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 2: Summary of Bids Received and Results",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 3: Summary of Bids Rejected",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 4: Procurement Process Dates",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 5: Addendum to Procurement Documents",
+        "toc_level": 2
+      },
+      {
+        "title": "Part 2 – Bid / Proposal Opening",
+        "toc_level": 1
+      },
+      {
+        "title": "Form 6: Bid Submission and Opening",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 8A: Record of Bid Envelope Opening",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 9: Record of Financial Envelope Opening",
+        "toc_level": 2
+      },
+      {
+        "title": "Part 3 - Preliminary Examination",
+        "toc_level": 1
+      },
+      {
+        "title": "Form 10A: Preliminary Examination",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 10B: Preliminary Evaluation – ES Related Completeness Check",
+        "toc_level": 2
+      },
+      {
+        "title": "Part 4 - Detailed Qualification and Technical Evaluation",
+        "toc_level": 1
+      },
+      {
+        "title": "Form 11A: Detailed Evaluation-Eligibility and Qualification Criteria",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 12: Summary of Detailed Technical Evaluation",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 13: Technical Evaluation - Rated Criteria",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 14: Individual Evaluations Summary",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 15: Comparative Bids Evaluation Summary",
+        "toc_level": 2
+      },
+      {
+        "title": "Part 5 – Financial Evaluation",
+        "toc_level": 1
+      },
+      {
+        "title": "Form 16. Corrections and Unconditional Discounts",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 17 – Exchange Rate",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 18 – Currency Conversion (Multiple Currencies)",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 19 – Currency Conversion (Single Currency)",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 20 – Additions, Adjustments, and Priced Deviations",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 21 – Assessment of Abnormally Low Bid (ALB)",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 23 – Domestic Preference for Goods",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 24 – Domestic Preference for Works",
+        "toc_level": 2
+      },
+      {
+        "title": "Form 25 – Combined Technical and Financial Evaluation",
+        "toc_level": 2
+      },
+      {
+        "title": "Part 6 - Contract Award",
+        "toc_level": 1
+      },
+      {
+        "title": "Form 26 – Proposed Contract Award",
+        "toc_level": 2
+      },
+      {
+        "title": "Annexes",
+        "toc_level": 1
+      },
+      {
+        "title": "Annex 1: Sample Checklist",
+        "toc_level": 2
+      },
+      {
+        "title": "Annex 2: Summary of Project Procurement Strategy for Development (PPSD)",
+        "toc_level": 2
+      },
+      {
+        "title": "Annex 3: Technical Proposal Scoring Methodology (from Procurement Document)",
+        "toc_level": 2
+      },
+      {
+        "title": "Annex 4: Supporting Document for Analysing Abnormally Low Bid (ALB)",
+        "toc_level": 2
+      }
+    ]
+  }
+}

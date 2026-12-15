@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "name": "New CER",
+  "folders": [
+    "."
+  ],
+  "output": "CER.pdf",
+  "contents_style": null,
+  "allow_missing": true,
+  "details": {
+    "Name of Project": "",
+    "Financing or Loan No.": "",
+    "Contract Name": "",
+    "Type of Procurement": "",
+    "Activity Reference No.": "",
+    "TER Date": "",
+    "CER Date": "",
+    "Name of Beneficiary": "",
+    "Name of Purchaser": "",
+    "Address of Purchaser": "",
+    "Names of all lots": "",
+    "Committee Organization": "",
+    "Evaluator 1": "",
+    "Evaluator 2": "",
+    "Evaluator 3": "",
+    "Evaluator 4": "",
+    "Evaluator 5": ""
+  },
+  "parts": [
+    {
+      "type": "word",
+      "file": "CER 01 Cover and Information",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "contents"
+    },
+    {
+      "type": "word",
+      "file": "CER 02 Instructions and Tables 1 to 3",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "file",
+      "file": "CER 03 Table 4 Proposal Prices",
+      "section": "Table 4. Proposal Prices (as Read Out)",
+      "lot": null,
+      "print_title": true
+    },
+    {
+      "type": "word",
+      "file": "CER 04 Photo Documentation",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "word",
+      "file": "CER 05 Tables 5A to 5D",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "file",
+      "file": "CER 06 Table 5E Qualification",
+      "section": "Table 5E. Detailed Evaluation – Eligibility and Qualification Criteria",
+      "lot": null,
+      "print_title": true
+    },
+    {
+      "type": "file",
+      "file": "CER 07 Table 5F Technical Evaluation",
+      "section": "Table 5F. Technical Evaluation - Rated Criteria",
+      "lot": null,
+      "print_title": true
+    },
+    {
+      "type": "word",
+      "file": "CER 08 Tables 5G and 5H",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "word",
+      "file": "CER 09 Tables 6 to 11 Financial",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "word",
+      "file": "CER 10 Combined Evaluation and Table 12 Award",
+      "from": null,
+      "until": null
+    },
+    {
+      "type": "word",
+      "file": "CER 11 Annexes",
+      "from": null,
+      "until": null
+    }
+  ],
+  "template": {
+    "schema_version": 1,
+    "name": "IsDB CER, Goods with rated criteria",
+    "sections": [
+      {
+        "title": "How to Use These Forms",
+        "toc_level": 1
+      },
+      {
+        "title": "Letter of Transmittal",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 1. Identification",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 2. Procurement Process",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 3. Proposal Submission and Opening",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 4. Proposal Prices (as Read Out)",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 5A. Preliminary Examination",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 5B. Preliminary Evaluation – ES Related Completeness Check",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 5C. Summary of Bids Received and Results",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 5D. Summary of Bids Rejected",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 5E. Detailed Evaluation – Eligibility and Qualification Criteria",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 5F. Technical Evaluation - Rated Criteria",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 5G. Individual Evaluators’ Evaluations Summary",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 5H. Comparative Proposals Evaluation Summary - Technical Scores",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 6. Corrections and Unconditional Discounts",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 7. Exchange Rates",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 8. Currency Conversion (Multiple Currencies)",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 9. Currency Conversion (Single Currency)",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 10. Additions, Adjustments, and Priced Deviations",
+        "toc_level": 1
+      },
+      {
+        "title": "Form 21: Assessment of Abnormally Low Bid (ALB)",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 11A. Preference for Member Countries for Goods",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 11B. Domestic Preference for Works",
+        "toc_level": 1
+      },
+      {
+        "title": "Combined Technical and Financial Evaluation",
+        "toc_level": 1
+      },
+      {
+        "title": "Table 12. Proposed Contract Award",
+        "toc_level": 1
+      },
+      {
+        "title": "ANNEX - Technical Proposal Scoring Methodology (from RFB)",
+        "toc_level": 1
+      },
+      {
+        "title": "Annex 2: Abnormally Low Bid",
+        "toc_level": 1
+      }
+    ]
+  }
+}

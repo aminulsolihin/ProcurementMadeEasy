@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "name": "World Bank TER, Goods with rated criteria",
+  "sections": [
+    {"title": "Part 1 – General Information", "toc_level": 1},
+    {"title": "Project and Activity Information", "toc_level": 2},
+    {"title": "General Information", "toc_level": 2},
+    {"title": "Number of Documents Received and Evaluated", "toc_level": 2},
+    {"title": "Form 1: Complaints", "toc_level": 2},
+    {"title": "Form 2: Summary of Bids Received and Results", "toc_level": 2},
+    {"title": "Form 3: Summary of Bids Rejected", "toc_level": 2},
+    {"title": "Form 4: Procurement Process Dates", "toc_level": 2},
+    {"title": "Form 5: Addendum to Procurement Documents", "toc_level": 2},
+    {"title": "Part 2 – Bid / Proposal Opening", "toc_level": 1},
+    {"title": "Form 6: Bid Submission and Opening", "toc_level": 2},
+    {"title": "Form 8A: Record of Bid Envelope Opening", "toc_level": 2},
+    {"title": "Part 3 - Preliminary Examination", "toc_level": 1},
+    {"title": "Form 10A: Preliminary Examination", "toc_level": 2},
+    {"title": "Form 10B: Preliminary Evaluation – ES Related Completeness Check", "toc_level": 2},
+    {"title": "Part 4 - Detailed Qualification and Technical Evaluation", "toc_level": 1},
+    {"title": "Form 11A: Detailed Evaluation-Eligibility and Qualification Criteria", "toc_level": 2},
+    {"title": "Form 12: Summary of Detailed Technical Evaluation", "toc_level": 2},
+    {"title": "Form 13: Technical Evaluation - Rated Criteria", "toc_level": 2},
+    {"title": "Form 14: Individual Evaluations Summary", "toc_level": 2},
+    {"title": "Form 15: Comparative Bids Evaluation Summary", "toc_level": 2},
+    {"title": "Annexes", "toc_level": 1},
+    {"title": "Annex 1: Sample Checklist", "toc_level": 2},
+    {"title": "Annex 2: Summary of Project Procurement Strategy for Development (PPSD)", "toc_level": 2},
+    {"title": "Annex 3: Technical Proposal Scoring Methodology (from Procurement Document)", "toc_level": 2}
+  ]
+}

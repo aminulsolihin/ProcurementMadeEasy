@@ -1,0 +1,9 @@
+Procurement Report Combiner
+Developed by Aminul Solihin
+
+To install: double-click Install.cmd. No administrator rights are needed.
+It adds the app to the Start menu and the desktop.
+To remove it: Settings > Apps > Installed apps > Procurement Report Combiner > Uninstall.
+
+Needs Windows 10 or 11 and Microsoft Word and Excel.
+The blank Word templates are in the "templates" folder of the installed app.
