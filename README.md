@@ -2,7 +2,7 @@
 
 Tools that help a **Bid Evaluation Committee** (Indonesian public procurement, *Pengadaan Barang/Jasa*) draft a document-based technical evaluation of bids. For every requirement on a specification or criteria sheet, they check each bidder's response against the documents that bidder submitted, label it **Meet / Not Meet / Clarification Required**, write a short note with the document reference, and draft clarification questions.
 
-The repository holds two independent tools that follow the same evaluation rules:
+The repository holds three tools. Two of them evaluate bids and follow the same evaluation rules:
 
 | | [**evaluate-tech-spec** skill](#1-evaluate-tech-spec-claude-skill) | [**Local Evaluator**](#2-local-evaluator-offline-excel-add-in) |
 |---|---|---|
@@ -12,7 +12,9 @@ The repository holds two independent tools that follow the same evaluation rules
 | Internet | Needed; documents are uploaded to Claude | Only for setup. Evaluation runs fully offline |
 | Strengths | Highest-quality reasoning, technical spec sheets, Drive links, clarification files | Bid data never leaves the computer; administrative and qualification forms |
 | Excel | Web, Windows (Microsoft 365), Mac | Desktop Excel on Windows only |
-| Current version | v26 | 1.0.0.0 |
+| Current version | v28 (file 4.5.0) | 1.0.0.0 |
+
+The third, the [**Procurement Report Combiner**](#3-procurement-report-combiner) ([`Procurement Report Combiner/`](Procurement%20Report%20Combiner/)), is a Windows desktop app that combines Word, Excel and PDF files into one evaluation report (TER or CER) as a single PDF with a table of contents. It ships with blank World Bank and IsDB report templates.
 
 > **Every output is a draft.** The Committee makes every decision. Both tools are designed so that each determination is traceable to a document and page, neutral across bidders, and defensible in an evaluation report, a complaint review or an audit.
 
@@ -24,6 +26,7 @@ The repository holds two independent tools that follow the same evaluation rules
 - [Shared evaluation rules](#shared-evaluation-rules)
 - [1. evaluate-tech-spec (Claude skill)](#1-evaluate-tech-spec-claude-skill)
 - [2. Local Evaluator (offline Excel add-in)](#2-local-evaluator-offline-excel-add-in)
+- [3. Procurement Report Combiner](#3-procurement-report-combiner)
 - [Confidentiality and what not to commit](#confidentiality-and-what-not-to-commit)
 - [Limitations](#limitations)
 - [Contributing](#contributing)
@@ -38,10 +41,10 @@ PBJ-AI/
 ├── AI Technical Evalution/                    the Claude skill (folder name is spelled this way)
 │   ├── README.md                              detailed skill guide (written for v19)
 │   ├── VERSIONS.md                            version history and numbering rules
-│   ├── evaluate-tech-spec_v4.4.0_SKILL.md     CURRENT skill (claude.ai name: evaluate-tech-spec-v27)
-│   ├── evaluate-tech-spec_v1.0.0 … v4.3.0     every earlier version (v1–v26), named MAJOR.MINOR.PATCH
+│   ├── evaluate-tech-spec_v4.5.0_SKILL.md     CURRENT skill (claude.ai name: evaluate-tech-spec-v28)
+│   ├── evaluate-tech-spec_v1.0.0 … v4.4.0     every earlier version (v1–v27), named MAJOR.MINOR.PATCH
 │   └── Technical Evaluation with Claude.pdf   presentation / walkthrough
-└── LocalEvaluator/                            the offline Excel add-in
+├── LocalEvaluator/                            the offline Excel add-in
     ├── READ ME FIRST.txt                      end-user instructions (shipped in the package)
     ├── Install.cmd / install.ps1              one-click setup
     ├── Attach to workbook.cmd                 put the pane into an evaluation workbook
@@ -50,7 +53,14 @@ PBJ-AI/
     ├── Open Local Evaluator.xlsx              launcher workbook (made by setup)
     ├── app/                                   engine + task pane (see "Code map")
     ├── test/                                  unit and end-to-end tests, sample bidder folder
-    ├── certs/  data/  venv/  dist/            generated per computer; never commit
+│   ├── certs/  data/  venv/  dist/            generated per computer; never commit
+└── Procurement Report Combiner/               Windows app that builds TER/CER reports
+    ├── Read me.txt                            end-user instructions
+    ├── Install.cmd / Install.ps1              per-user install (no admin rights)
+    └── app/
+        ├── report-combiner.exe                the desktop app
+        ├── combine.exe                        command-line builder (`combine.exe build <package>.json`)
+        └── templates/                         blank World Bank / IsDB TER and CER templates
 ```
 
 ---
@@ -112,7 +122,7 @@ A genuine red flag (conflicting values, sister model only, report without data, 
 
 A skill that runs inside **Claude in Excel**. It profiles the technical specification sheet, reads each bidder's uploaded documents, fills an AI Evaluation column set per bidder, and builds clarification sheets and files. It works for any kind of specification: medical devices, lab/IVD, pharmaceuticals and consumables, IT, furniture, vehicles and machinery, works and services.
 
-The detailed guide is [`AI Technical Evalution/README.md`](AI%20Technical%20Evalution/README.md) (written for v19). This section covers v26 and what changed.
+The detailed guide is [`AI Technical Evalution/README.md`](AI%20Technical%20Evalution/README.md) (written for v19). This section covers the current version, v28 (file 4.5.0), and what changed.
 
 ### Requirements
 
@@ -120,14 +130,14 @@ The detailed guide is [`AI Technical Evalution/README.md`](AI%20Technical%20Eval
 - The **Claude for Microsoft 365** add-in (Microsoft AppSource)
 - Excel on the web, Excel for Windows (Microsoft 365), or Excel for Mac 16.46+
 - *Code execution and file creation* on in Claude (**Settings › Capabilities**)
-- Optional, for v26 document links and file export: the **Google Drive** connector, with the workbook and bidder documents in Google Drive
+- Optional, for document links and file export: the **Google Drive** connector, with the workbook and bidder documents in Google Drive
 
 ### Install
 
 1. Create a folder whose name matches the `name:` in the skill file, and save the file in it as `SKILL.md`:
    ```
-   evaluate-tech-spec-v26/
-   └── SKILL.md        (copy of evaluate-tech-spec_v4.3.0_SKILL.md)
+   evaluate-tech-spec-v28/
+   └── SKILL.md        (copy of evaluate-tech-spec_v4.5.0_SKILL.md)
    ```
 2. ZIP the folder.
 3. In claude.ai: **Customize › Skills › + › Create skill › Upload a skill**, upload the ZIP and switch it on.
@@ -139,13 +149,13 @@ Alternatively, paste the file's contents into the Claude panel in Excel, ask Cla
 Open the specification sheet (for example *Form 12 (a)*) and type in the Claude panel:
 
 ```
-/evaluate-tech-spec-v26
+/evaluate-tech-spec-v28
 ```
 
 1. Confirm the profile Claude shows (columns, bidder blocks, row classes, labels, strictness). This is the only pause.
 2. Upload each bidder's documents (PDF, xlsx, docx), with the bidder name in the message or file names. Optionally give the bidder's Google Drive folder, e.g. `G:\My Drive\...\<bidder>\Lot 1`.
 3. Review the AI Evaluation columns and the clarification sheets, then save.
-4. Optionally export: `move the AMPC clarification and the bidder clarification to new Excel files`.
+4. The clarification files are exported automatically (see **Export** below). Say `move` to also remove the sheets from the workbook, or `no export` to skip the files.
 
 ### Which rows are evaluated
 
@@ -160,7 +170,7 @@ Determined by the fill of column B and the WT column:
 
 CP formulas are never touched. When V changes, a cell note records `Before AI Evaluation (dd Mmm yyyy): <old V>`.
 
-### What v26 writes
+### What v28 writes
 
 **One AI Evaluation set per bidder block**, three undated columns inserted once to the right of the human columns and updated in place on reruns:
 
@@ -176,11 +186,11 @@ On a rerun, cells that look hand-edited are listed and Claude asks once before o
 
 | Sheet | Audience | Content |
 |---|---|---|
-| `AMPC Clarif <pkg> - <bidder>` | Internal (AMPC) | Every Not Meet and Clarification Required row, with a "PC Assessment" column (no labels, tags or "AI" wording) |
+| `AMPC Clarif <pkg> - <bidder>` | Internal (AMPC) | Every Not Meet and Clarification Required row, on the AMPC Technical Clarification template (columns A–I; no labels, tags or "AI" wording) |
 | `AMPC Clarif <pkg> - Compiled` | Internal, optional | Overview across bidders |
 | `Clarif Bidder <pkg> - <bidder>` | Bidder | Same rows and order; neutral questions plus a blank response column. No findings |
 
-**Export** (optional): new Excel files in the open workbook's own Drive folder: one AMPC Clarification file with a sheet per bidder, and one clarification file per bidder. Each file is byte-verified. With `move`, the sheets are then removed from the workbook; with `export` / `save` / `copy` they stay.
+**Export** (automatic since v28): after every run that builds or syncs clarification sheets, new Excel files are written to the open workbook's own Drive folder: one AMPC Clarification file with a sheet per bidder, and one clarification file per bidder. Files from the same day are replaced (the old copy goes to Drive trash). Each file is format-checked and byte-verified. The sheets stay in the workbook unless you say `move`; `no export` skips the files.
 
 **Gate before delivery:** human columns identical to the snapshot; one AI set per block; every coloured row filled with a bilingual note; V agrees with labels; no doubled numbering in references; no `#REF!`; SCORE still evaluates.
 
@@ -188,7 +198,7 @@ On a rerun, cells that look hand-edited are listed and Claude asks once before o
 
 | Mode | Prompt |
 |---|---|
-| Evaluate | `/evaluate-tech-spec-v26` or `evaluate bidder X` |
+| Evaluate | `/evaluate-tech-spec-v28` or `evaluate bidder X` |
 | Continue | `continue with the next bidder` |
 | Recheck with new documents | `recheck the evaluation` |
 | Rebuild / sync clarification | `sync the clarification sheets` |
@@ -207,7 +217,7 @@ Skill files are numbered MAJOR.MINOR.PATCH. The full list, with the former vN na
 | 1.x ([1.0.0](AI%20Technical%20Evalution/evaluate-tech-spec_v1.0.0_SKILL.md)–[1.7.0](AI%20Technical%20Evalution/evaluate-tech-spec_v1.7.0_SKILL.md)) | v1–v9 | `Comply / Not Comply` labels. Sheet-only evaluation → document checks with REFERENCE → all bidders → clarification files and sheets; dynamic profiling for any package; Google Drive REFERENCE links (evaluator's own copies only); materiality test, decision matrix, cross-bidder consistency |
 | 2.x ([2.0.0](AI%20Technical%20Evalution/evaluate-tech-spec_v2.0.0_SKILL.md)–[2.9.1](AI%20Technical%20Evalution/evaluate-tech-spec_v2.9.1_SKILL.md)) | v10–v21 | `Meet / Not Meet` labels, category modules; gated AMPC clarification; token-lean workflow; P/F-scored sheets; bidder-facing sheet; coloured column-B rows only (white P/F rows V = P); evidence-strict classes A–D; finding-only notes; AMPC guidance questions |
 | 3.0.0 ([file](AI%20Technical%20Evalution/evaluate-tech-spec_v3.0.0_SKILL.md)) | v22 | Each rerun adds a new dated evaluator column set instead of overwriting |
-| 4.x ([4.0.0](AI%20Technical%20Evalution/evaluate-tech-spec_v4.0.0_SKILL.md)–[4.4.0](AI%20Technical%20Evalution/evaluate-tech-spec_v4.4.0_SKILL.md)) | v23–v27 | One undated AI Evaluation column set per bidder (human columns never touched); plain-language bilingual notes (English black, Indonesian blue); numbered "file name - Drive link" references; per-bidder AMPC sheets on the AMPC Technical Clarification template; byte-verified export to the workbook's Drive folder, with `move` |
+| 4.x ([4.0.0](AI%20Technical%20Evalution/evaluate-tech-spec_v4.0.0_SKILL.md)–[4.5.0](AI%20Technical%20Evalution/evaluate-tech-spec_v4.5.0_SKILL.md)) | v23–v28 | One undated AI Evaluation column set per bidder (human columns never touched); plain-language bilingual notes (English black, Indonesian blue); numbered "file name - Drive link" references; per-bidder AMPC sheets on the AMPC Technical Clarification template; byte-verified export to the workbook's Drive folder, with `move`; automatic export after every clarification run (4.5.0) |
 
 ---
 
@@ -361,6 +371,76 @@ Right-click `uninstall.ps1` › **Run with PowerShell**. It stops the engine, re
 
 ---
 
+## 3. Procurement Report Combiner
+
+A Windows desktop app that puts the parts of an evaluation report together. Each part is a Word, Excel or PDF file; the app combines them, in a set order, into one PDF with a cover, a generated table of contents and section titles. It is used for the **Technical Evaluation Report (TER)** and the **Combined Evaluation Report (CER)**. It does not evaluate anything and uses no AI.
+
+### Requirements
+
+- Windows 10 or 11
+- Microsoft Word and Excel (used to convert the parts to PDF)
+- No administrator rights and no internet connection
+
+### Install
+
+Double-click `Install.cmd`. It runs `Install.ps1`, which:
+
+- copies `app\` to `%LOCALAPPDATA%\Programs\Procurement Report Combiner`
+- adds shortcuts to the Start menu and the desktop
+- registers the app under **Settings › Apps** so it can be uninstalled from there
+- points the `Build *.cmd` buttons in the template folders at the installed `combine.exe`
+
+Close the app before reinstalling. `Install.ps1 -Destination <folder>` installs somewhere else; `-NoShortcuts` skips the shortcuts and the Apps registration.
+
+To remove it: **Settings › Apps › Installed apps › Procurement Report Combiner › Uninstall**. Your reports are not touched.
+
+### Templates
+
+The blank templates are in the `templates` folder of the installed app:
+
+| Template | Standard | Contents |
+|---|---|---|
+| `TER.json`, `TER parts/` | IsDB TER, goods with rated criteria | Cover, Tables 1–12 (proposal prices, photo documentation, qualification, technical, financial, award) |
+| `World Bank TER.json`, `World Bank TER parts/` | World Bank TER, goods with rated criteria | Cover and recommendation, Parts 1–4 (Forms 1–15), annexes |
+| `CER.json`, `CER parts/` | World Bank CER, goods with rated criteria | Parts 1–6 (Forms 1–26: general information, opening, preliminary examination, qualification and technical, financial, award), annexes |
+| `IsDB CER.json`, `IsDB CER parts/` | IsDB CER, goods with rated criteria | Cover, Tables 1–12, combined evaluation, annexes |
+| `TER Template.docx`, `CER Template.docx` | | The full report as a single Word document |
+
+Each `* parts` folder holds:
+
+- numbered Word files, one per part of the report (`CER 01 Cover and Recommendation.docx`, …), to fill in
+- `<report>.package.json`, the build recipe: the report details (project name, loan number, contract, dates, evaluators, …), the output file name and the list of parts in order. A part is a Word file (`word`), the table of contents (`contents`), or a file of any type placed under a named section (`file`, for example a scanned bid opening record)
+- `Build <report>.cmd`, a button that builds the PDF from that folder
+
+The `<report>.json` file next to each folder lists the report's sections and their table-of-contents levels.
+
+### Use
+
+1. Copy the `* parts` folder for your report to your own working folder.
+2. Fill in the Word files and put any scanned or Excel attachments in the folder.
+3. Open **Procurement Report Combiner** from the Start menu, open the package, fill in the report details and check the order of the parts. Missing parts are allowed (`allow_missing`).
+4. Build. The result is one PDF (for example `CER.pdf`) in the folder.
+
+To build without the app, double-click `Build <report>.cmd`, or run:
+
+```
+combine.exe build "CER.package.json"
+```
+
+### Files
+
+| Path | What it is |
+|---|---|
+| `Read me.txt` | End-user instructions |
+| `Install.cmd`, `Install.ps1` | Per-user installer (writes `Uninstall.ps1` into the install folder) |
+| `app/report-combiner.exe` | The desktop app |
+| `app/combine.exe` | Command-line builder |
+| `app/templates/` | Blank report templates (above) |
+
+The source code is not in this repository; only the built programs are.
+
+---
+
 ## Confidentiality and what not to commit
 
 Bid content is confidential until award. **Never commit bid documents, evaluated workbooks or bidder names.** In `LocalEvaluator/`, the following are generated per computer or hold bid data and must stay out of git:
@@ -408,6 +488,7 @@ Improvements come from real evaluation work.
 
 - **Skill:** add a new `evaluate-tech-spec_vMAJOR.MINOR.PATCH_SKILL.md` (don't edit released versions), numbered by the rules in [VERSIONS.md](AI%20Technical%20Evalution/VERSIONS.md). Keep `name: evaluate-tech-spec-vNN` (the next claude.ai skill name) in the front matter, and add a row to VERSIONS.md.
 - **Local Evaluator:** keep the add-in version in `manifest.xml` and `launcher.py` fixed at `1.0.0.0` (attached workbooks refer to it). Run the tests, then `build_package.ps1`.
+- **Report Combiner:** commit only blank templates. The `Build *.cmd` files point at the developer's build of `combine.exe`; the installer rewrites that path, so leave it as is in the repository.
 - Use only fictional bidders and documents in examples and tests.
 
 ## License
